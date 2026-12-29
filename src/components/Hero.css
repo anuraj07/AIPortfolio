@@ -1,84 +1,129 @@
-.hero-section {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-top: 4rem;
-}
-
 .hero-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-    margin-bottom: 6rem;
+  display: grid;
+  grid-template-columns: 8fr 4fr;
+  gap: 32px;
+  align-items: center;
 }
 
-.hero-stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2rem;
-    padding: 3rem;
-    background: var(--card-bg);
-    border-radius: 16px;
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.hero-image-container {
-    width: 100%;
-    height: 500px;
-    background-color: var(--border-color);
-    border-radius: 24px;
-    overflow: hidden;
-    position: relative;
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2px;
 }
 
-@media (max-width: 900px) {
-    .hero-grid {
-        grid-template-columns: 1fr;
-        /* Stack vertically */
-        gap: 3rem;
-        margin-bottom: 4rem;
-        text-align: left;
-        /* Keep left alignment or center if preferred, keeping left for now */
-    }
-
-    .hero-image-container {
-        height: 400px;
-        /* Smaller image on mobile */
-        order: -1;
-        /* Option: move image to top? Or keep bottom. Let's keep bottom for now as text is intro. */
-    }
-
-    /* Actually, often image first is better on mobile for personal portfolios, but text first is good for context. 
-       Let's keep text first based on the 'Hire Me' priority. */
+.hero-title {
+  font-family: var(--font-headline);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: var(--on-surface);
 }
 
-@media (max-width: 768px) {
-    .hero-stats {
-        grid-template-columns: repeat(2, 1fr);
-        /* 2x2 grid on mobile */
-        gap: 1.5rem;
-        padding: 2rem;
-    }
-
-    .text-h1 {
-        font-size: 2.5rem !important;
-        /* Resize title */
-    }
-
-    .hero-image-container {
-        height: 350px;
-    }
+.hero-bio {
+  font-size: 1.125rem;
+  line-height: 1.56;
+  color: var(--on-surface-variant);
+  max-width: 62ch;
 }
 
-@media (max-width: 480px) {
-    .hero-stats {
-        grid-template-columns: 1fr;
-        /* Stack stats on very small screens */
-        gap: 1rem;
-    }
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding-top: 4px;
+}
 
-    .text-h1 {
-        font-size: 2rem !important;
-    }
+.hero-portrait-card {
+  padding: 16px;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hero-portrait-well {
+  padding: 8px;
+  border-radius: 16px;
+}
+
+.hero-portrait-img {
+  width: 100%;
+  height: 384px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 10px;
+  display: block;
+}
+
+.hero-portrait-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 4px 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.hero-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 64px;
+}
+
+.hero-stat-card {
+  padding: 24px;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hero-stat-value {
+  font-family: var(--font-headline);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.hero-stat-label {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-portrait-img {
+    height: 320px;
+  }
 }
