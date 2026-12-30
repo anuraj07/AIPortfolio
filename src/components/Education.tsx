@@ -1,42 +1,39 @@
 import { motion } from 'framer-motion';
-import { RevealText } from './RevealText';
 
 export const Education = () => {
-    const education = [
-        {
-            degree: "Bachelor of Engineering in Computer Science",
-            school: "Global Academy of Technology",
-            year: "Graduated: 2021"
-        }
-    ];
-
-    return (
-        <section>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '2rem' }}>
-                <RevealText>
-                    <h2 className="text-h2">Education</h2>
-                </RevealText>
-                <div>
-                    {education.map((item, index) => (
-                        <div key={index} style={{ marginBottom: '2.5rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '1.5rem' }}>
-                            <motion.div
-                                initial={{ opacity: 0, y: 10 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.5, delay: index * 0.1 }}
-                            >
-                                <h3 style={{ fontSize: '1.1rem', fontWeight: 500, marginBottom: '0.4rem', color: 'var(--text-main)' }}>
-                                    {item.degree}
-                                </h3>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap' }}>
-                                    <span className="text-small" style={{ color: 'var(--text-secondary)' }}>{item.school}</span>
-                                    <span className="text-small" style={{ color: 'var(--text-secondary)', fontStyle: 'italic' }}>{item.year}</span>
-                                </div>
-                            </motion.div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
+  return (
+    <section id="education" className="page-container section-pad">
+      <h2 className="section-heading" style={{ marginBottom: '24px' }}>
+        Education
+      </h2>
+      <motion.article
+        className="education-card neu-clay-white"
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.35, ease: [0.2, 0, 0, 1] }}
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+          <h3 className="font-headline" style={{ fontSize: '1.375rem', fontWeight: 600 }}>
+            Bachelor of Engineering in Computer Science
+          </h3>
+          <p style={{ fontSize: '1.125rem', color: 'var(--on-surface-variant)' }}>
+            Global Academy of Technology
+          </p>
+        </div>
+        <span
+          className="neu-clay-amber font-mono-code tabular-nums"
+          style={{
+            padding: '10px 22px',
+            borderRadius: '9999px',
+            fontSize: '0.875rem',
+            fontWeight: 500,
+            color: 'var(--on-cyber-yellow)',
+          }}
+        >
+          Graduated: 2021
+        </span>
+      </motion.article>
+    </section>
+  );
 };
