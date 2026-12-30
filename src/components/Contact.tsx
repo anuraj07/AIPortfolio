@@ -1,13 +1,12 @@
-// import { motion } from 'framer-motion';
 import { RevealText } from './RevealText';
-import { Github, Linkedin, Mail, Youtube, Instagram, BookText, Phone } from 'lucide-react';
+import { Github, Linkedin, Mail, Youtube, Instagram, BookText, Phone, Twitter } from 'lucide-react';
 
 export const Contact = () => {
     const socialLinks = [
-        // { name: 'X', icon: <Twitter size={20} />, url: 'https://twitter.com/yourhandle' }, // Placeholder URL
         { name: 'Github', icon: <Github size={20} />, url: 'https://github.com/anuraj07' },
         { name: 'Email', icon: <Mail size={20} />, url: 'mailto:deep.anuraj10@gmail.com' },
-        { name: 'LinkedIn', icon: <Linkedin size={20} />, url: 'https://www.linkedin.com/in/anuraj-deep-2407/' },
+        { name: 'LinkedIn', icon: <Linkedin size={20} />, url: 'https://www.linkedin.com/in/anurajdeep07/' },
+        { name: 'X', icon: <Twitter size={20} />, url: 'https://x.com/anuraj_deep' },
         { name: 'Youtube', icon: <Youtube size={20} />, url: 'https://www.youtube.com/@anurajdeep' },
         { name: 'Instagram', icon: <Instagram size={20} />, url: 'https://www.instagram.com/anu_raj07' },
         { name: 'Medium', icon: <BookText size={20} />, url: 'https://medium.com/@anuraj_deep' }
@@ -25,12 +24,12 @@ export const Contact = () => {
             paddingBottom: '2rem'
         }}>
             <RevealText>
-                <h1 className="text-h1" style={{ fontSize: '3.5rem', marginBottom: '2rem' }}>Keep In Touch.</h1>
+                <h2 className="text-h1" style={{ fontSize: '3.5rem', marginBottom: '2rem' }}>Keep In Touch.</h2>
             </RevealText>
 
             <RevealText delay={0.1}>
                 <p className="text-body" style={{ marginBottom: '2rem', fontSize: '1.2rem' }}>
-                    Contact Me <span style={{ color: 'var(--accent-color)' }}>Feel free to reach out!</span>.
+                    Contact Me — <span style={{ color: 'var(--accent-color)' }}>Feel free to reach out!</span>
                     <br />
                     I'd love to hear from you about your project.
                 </p>

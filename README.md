@@ -100,8 +100,9 @@ AIPortfolio/
 Feel free to reach out!
 
 -   **Email**: [deep.anuraj10@gmail.com](mailto:deep.anuraj10@gmail.com)
--   **LinkedIn**: [Anuraj Deep](https://www.linkedin.com/in/anuraj-deep-2407/)
--   **Twitter/X**: [@anuraj07](https://github.com/anuraj07)
+-   **LinkedIn**: [Anuraj Deep](https://www.linkedin.com/in/anurajdeep07/)
+-   **Twitter/X**: [@anuraj_deep](https://x.com/anuraj_deep)
+-   **GitHub**: [@anuraj07](https://github.com/anuraj07)
 
 ---
 

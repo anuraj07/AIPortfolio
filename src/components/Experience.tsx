@@ -1,19 +1,33 @@
 import { motion } from 'framer-motion';
 import { RevealText } from './RevealText';
 
+const formatDurationSince = (startYear: number, startMonth: number): string => {
+    const now = new Date();
+    const totalMonths = Math.max(
+        1,
+        (now.getFullYear() - startYear) * 12 + (now.getMonth() + 1 - startMonth) + 1
+    );
+    const years = Math.floor(totalMonths / 12);
+    const months = totalMonths % 12;
+    const parts: string[] = [];
+    if (years > 0) parts.push(`${years} yr${years > 1 ? 's' : ''}`);
+    if (months > 0) parts.push(`${months} mo${months > 1 ? 's' : ''}`);
+    return parts.join(' ');
+};
+
 export const Experience = () => {
     // Grouped data structure for company-based timeline
     const groupedExperiences = [
         {
             company: "Fluke Corporation",
             location: "Bengaluru, Karnataka, India",
-            logo: "F", // Placeholder for company logo logic
+            logo: "F",
             roles: [
                 {
                     title: "Software Engineer - 2",
                     type: "Full-time",
                     date: "Apr 2025 - Present",
-                    duration: "9 mos",
+                    duration: formatDurationSince(2025, 4),
                     location: "Hybrid",
                     description: ""
                 },

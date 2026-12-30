@@ -14,7 +14,11 @@ export const Services = () => {
             icon: <Layers size={32} style={{ color: 'var(--accent-color)' }} />,
             title: "Tools I Use",
             description: "I use the latest tools and technologies to build functional and scalable products:",
-            list: ["Mobile App Development:\nJetpack Compose, Flutter, Kotlin, Java, Dart", "Backend:\nSpring Boot, MongoDB, PostgreSQL", "Design:\nFigma, Zeplin"]
+            list: [
+                "Mobile App Development:\nJetpack Compose, Kotlin, Flutter, Java, Dart",
+                "Backend & Data:\nFirebase (Auth, Firestore, Vertex AI), Room, Spring Boot, MongoDB, PostgreSQL",
+                "Web & Design:\nReact, TypeScript, Vite, Figma, Zeplin"
+            ]
         },
         // {
         //     icon: <Palette size={32} style={{ color: 'var(--accent-color)' }} />,
