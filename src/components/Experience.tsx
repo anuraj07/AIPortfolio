@@ -1,23 +1,12 @@
 import { motion } from 'framer-motion';
-
-const formatDurationSince = (startYear: number, startMonth: number): string => {
-  const now = new Date();
-  const totalMonths = Math.max(
-    1,
-    (now.getFullYear() - startYear) * 12 + (now.getMonth() + 1 - startMonth) + 1
-  );
-  const years = Math.floor(totalMonths / 12);
-  const months = totalMonths % 12;
-  const parts: string[] = [];
-  if (years > 0) parts.push(`${years} yr${years > 1 ? 's' : ''}`);
-  if (months > 0) parts.push(`${months} mo${months > 1 ? 's' : ''}`);
-  return parts.join(' ');
-};
+import { formatDateRange, formatDuration, type YearMonth } from '../utils/date';
 
 interface Role {
   title: string;
-  meta: string;
-  highlight?: boolean;
+  start: YearMonth;
+  end?: YearMonth; // Omit for current ("Present") role
+  workMode: string;
+  details?: string;
 }
 
 interface CompanyExperience {
@@ -28,6 +17,11 @@ interface CompanyExperience {
   roles: Role[];
 }
 
+const formatRoleMeta = (role: Role): string => {
+  const base = `${formatDateRange(role.start, role.end)} · ${formatDuration(role.start, role.end)} · ${role.workMode}`;
+  return role.details ? `${base} — ${role.details}` : base;
+};
+
 const experiences: CompanyExperience[] = [
   {
     company: 'Fluke Corporation',
@@ -37,12 +31,14 @@ const experiences: CompanyExperience[] = [
     roles: [
       {
         title: 'Software Engineer - 2',
-        meta: `Apr 2025 - Present · ${formatDurationSince(2025, 4)} · Hybrid`,
-        highlight: true,
+        start: { year: 2025, month: 4 },
+        workMode: 'Hybrid',
       },
       {
         title: 'Software Engineer',
-        meta: 'Mar 2024 - Apr 2025 · 1 yr 2 mos · Hybrid',
+        start: { year: 2024, month: 3 },
+        end: { year: 2025, month: 4 },
+        workMode: 'Hybrid',
       },
     ],
   },
@@ -54,15 +50,23 @@ const experiences: CompanyExperience[] = [
     roles: [
       {
         title: 'Software Development Engineer - Android (SDE-2)',
-        meta: 'Apr 2023 - Mar 2024 · 1 yr · Hybrid — Android Jetpack, Hilt and +3 skills',
+        start: { year: 2023, month: 4 },
+        end: { year: 2024, month: 3 },
+        workMode: 'Hybrid',
+        details: 'Android Jetpack, Hilt and +3 skills',
       },
       {
         title: 'Software Development Engineer - Android (SDE1)',
-        meta: 'Nov 2021 - Apr 2023 · 1 yr 6 mos · Hybrid — Retrofit, Problem Solving and +6 skills',
+        start: { year: 2021, month: 11 },
+        end: { year: 2023, month: 4 },
+        workMode: 'Hybrid',
+        details: 'Retrofit, Problem Solving and +6 skills',
       },
       {
         title: 'Intern - Software Development',
-        meta: 'May 2021 - Nov 2021 · 7 mos · Remote',
+        start: { year: 2021, month: 5 },
+        end: { year: 2021, month: 11 },
+        workMode: 'Remote',
       },
     ],
   },
@@ -73,7 +77,9 @@ const experiences: CompanyExperience[] = [
     roles: [
       {
         title: 'Android Developer - Intern',
-        meta: 'June 2020 - Oct 2020 · 5 mos · Remote',
+        start: { year: 2020, month: 6 },
+        end: { year: 2020, month: 10 },
+        workMode: 'Remote',
       },
     ],
   },
@@ -84,7 +90,9 @@ const experiences: CompanyExperience[] = [
     roles: [
       {
         title: 'Android Developer - Intern',
-        meta: 'July 2019 - July 2019 · 1 mos · On-site · Patna, Bihar',
+        start: { year: 2019, month: 7 },
+        end: { year: 2019, month: 7 },
+        workMode: 'On-site · Patna, Bihar',
       },
     ],
   },
@@ -162,10 +170,10 @@ export const Experience = () => {
                           className="font-mono-code tabular-nums"
                           style={{
                             fontSize: '0.75rem',
-                            color: role.highlight ? 'var(--primary)' : 'var(--on-surface-variant)',
+                            color: !role.end ? 'var(--primary)' : 'var(--on-surface-variant)',
                           }}
                         >
-                          {role.meta}
+                          {formatRoleMeta(role)}
                         </span>
                       </div>
                     ))}
@@ -183,7 +191,7 @@ export const Experience = () => {
                     className="font-mono-code tabular-nums"
                     style={{ fontSize: '0.75rem', color: 'var(--primary)' }}
                   >
-                    {exp.roles[0].meta}
+                    {formatRoleMeta(exp.roles[0])}
                   </span>
                 </>
               )}
