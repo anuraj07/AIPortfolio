@@ -60,14 +60,41 @@
 .hero-portrait-well {
   padding: 8px;
   border-radius: 16px;
+  perspective: 1200px;
+  cursor: pointer;
+}
+
+.hero-portrait-flip {
+  position: relative;
+  width: 100%;
+  height: 384px;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-portrait-well:hover .hero-portrait-flip,
+.hero-portrait-well:focus-visible .hero-portrait-flip {
+  transform: rotateY(180deg);
+}
+
+.hero-portrait-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.hero-portrait-back {
+  transform: rotateY(180deg);
 }
 
 .hero-portrait-img {
   width: 100%;
-  height: 384px;
+  height: 100%;
   object-fit: cover;
-  object-position: top;
-  border-radius: 10px;
+  object-position: top center;
   display: block;
 }
 
@@ -82,7 +109,7 @@
 
 .hero-stats-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 24px;
   margin-top: 64px;
 }
@@ -112,14 +139,18 @@
   .hero-grid {
     grid-template-columns: 1fr;
   }
+
+  .hero-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 520px) {
   .hero-stats-grid {
     grid-template-columns: 1fr;
   }
 
-  .hero-portrait-img {
+  .hero-portrait-flip {
     height: 320px;
   }
 }
