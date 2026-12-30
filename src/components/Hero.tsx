@@ -23,8 +23,8 @@ export const Hero = () => {
       labelColor: 'var(--on-secondary-container)',
     },
     {
-      value: '4',
-      label: 'Companies & Internships',
+      value: '99%',
+      label: 'Crash-Free Users · Fluke',
       cardClass: 'neu-clay-amber',
       valueColor: 'var(--on-cyber-yellow)',
       labelColor: 'var(--on-cyber-yellow)',
