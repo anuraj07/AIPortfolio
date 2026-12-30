@@ -60,7 +60,7 @@ const projects: Project[] = [
     stack: 'Kotlin · MVVM · Firestore · Vertex AI',
     link: 'https://github.com/anuraj07/FreezerToFeast',
     releaseRepo: 'anuraj07/FreezerToFeast',
-    hasKnownRelease: false,
+    hasKnownRelease: true,
     cardClass: 'neu-clay-raised',
     badgeClass: 'neu-clay-amber',
     badgeColor: 'var(--on-cyber-yellow)',
