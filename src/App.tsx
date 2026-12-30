@@ -1,51 +1,58 @@
-import { useEffect } from 'react'
-import { Hero } from './components/Hero'
-import { Experience } from './components/Experience'
-import { Projects } from './components/Projects'
-import { Education } from './components/Education'
-// import { Skills } from './components/Skills'
-// import { Awards } from './components/Awards'
-import { Contact } from './components/Contact'
-import { ThemeToggle } from './components/ThemeToggle'
-import { Services } from './components/Services'
-import Lenis from 'lenis'
+import { useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
+import Lenis from 'lenis';
+import { Navbar } from './components/Navbar';
+import { Hero } from './components/Hero';
+import { Services } from './components/Services';
+import { Projects } from './components/Projects';
+import { Experience } from './components/Experience';
+import { Education } from './components/Education';
+// import { Skills } from './components/Skills';
+// import { Awards } from './components/Awards';
+import { Contact } from './components/Contact';
 
 function App() {
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
 
-    useEffect(() => {
-        const lenis = new Lenis({
-            duration: 1.2,
-            easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            orientation: 'vertical',
-            gestureOrientation: 'vertical',
-            smoothWheel: true,
-        })
+    const lenis = new Lenis({
+      duration: 1.1,
+      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
+      smoothWheel: true,
+    });
 
-        function raf(time: number) {
-            lenis.raf(time)
-            requestAnimationFrame(raf)
-        }
+    let rafId = 0;
+    function raf(time: number) {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    }
 
-        requestAnimationFrame(raf)
+    rafId = requestAnimationFrame(raf);
 
-        return () => {
-            lenis.destroy()
-        }
-    }, [])
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
 
-    return (
-        <div className="container">
-            <ThemeToggle />
-            <Hero />
-            <Services />
-            <Projects />
-            <Experience />
-            <Education />
-            {/* <Skills /> */}
-            {/* <Awards /> */}
-            <Contact />
-        </div>
-    )
+  return (
+    <MotionConfig reducedMotion="user">
+      <Navbar />
+      <main>
+        <Hero />
+        <Services />
+        <Projects />
+        <Experience />
+        <Education />
+        {/* <Skills /> */}
+        {/* <Awards /> */}
+      </main>
+      <Contact />
+    </MotionConfig>
+  );
 }
 
-export default App
+export default App;
