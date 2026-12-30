@@ -1,40 +1,36 @@
 import { motion } from 'framer-motion';
 import { Download, Terminal, Zap } from 'lucide-react';
 import portfolioHighlight from '../assets/portfolio_highlight.jpg';
+import { formatYearsExperience } from '../utils/date';
 import './Hero.css';
 
-const stats = [
-  {
-    value: '5+',
-    label: 'Years of Experience',
-    cardClass: 'neu-clay-white',
-    valueColor: 'var(--primary)',
-    labelColor: 'var(--on-surface-variant)',
-  },
-  {
-    value: '40',
-    label: 'Public Repositories',
-    cardClass: 'neu-clay-mint',
-    valueColor: 'var(--primary)',
-    labelColor: 'var(--on-secondary-container)',
-  },
-  {
-    value: '10+',
-    label: 'Projects Built',
-    cardClass: 'neu-clay-amber',
-    valueColor: 'var(--on-cyber-yellow)',
-    labelColor: 'var(--on-cyber-yellow)',
-  },
-  {
-    value: '6+',
-    label: 'Core Technologies',
-    cardClass: 'neu-clay-white',
-    valueColor: 'var(--primary)',
-    labelColor: 'var(--on-surface-variant)',
-  },
-];
+const EXPERIENCE_START = { year: 2021, month: 5 }; // May 2021
 
 export const Hero = () => {
+  const stats = [
+    {
+      value: formatYearsExperience(EXPERIENCE_START),
+      label: 'Years of Experience',
+      cardClass: 'neu-clay-white',
+      valueColor: 'var(--primary)',
+      labelColor: 'var(--on-surface-variant)',
+    },
+    {
+      value: '10+',
+      label: 'Projects Built',
+      cardClass: 'neu-clay-mint',
+      valueColor: 'var(--primary)',
+      labelColor: 'var(--on-secondary-container)',
+    },
+    {
+      value: '6+',
+      label: 'Core Technologies',
+      cardClass: 'neu-clay-amber',
+      valueColor: 'var(--on-cyber-yellow)',
+      labelColor: 'var(--on-cyber-yellow)',
+    },
+  ];
+
   return (
     <section id="hero" className="page-container section-pad">
       <div className="hero-grid">
