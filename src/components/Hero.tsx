@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Download, Terminal, Zap } from 'lucide-react';
-import portfolioHighlight from '../assets/portfolio_highlight.jpg';
+import portfolioAnime from '../assets/portfolio_anime.jpg';
+import portfolioReal from '../assets/portfolio_real.jpg';
 import { formatYearsExperience } from '../utils/date';
 import './Hero.css';
 
@@ -86,16 +87,30 @@ export const Hero = () => {
           transition={{ duration: 0.5, delay: 0.1, ease: [0.2, 0, 0, 1] }}
         >
           <div className="hero-portrait-card neu-clay-mint">
-            <div className="hero-portrait-well neu-clay-inset">
-              <img
-                src={portfolioHighlight}
-                alt="Portrait of Anuraj Deep"
-                className="hero-portrait-img"
-              />
+            <div
+              className="hero-portrait-well neu-clay-inset"
+              tabIndex={0}
+              aria-label="Portrait of Anuraj Deep. Hover to flip between illustrated and real photo."
+            >
+              <div className="hero-portrait-flip">
+                <div className="hero-portrait-face hero-portrait-front">
+                  <img
+                    src={portfolioAnime}
+                    alt="Anime-style portrait illustration of Anuraj Deep"
+                    className="hero-portrait-img"
+                  />
+                </div>
+                <div className="hero-portrait-face hero-portrait-back">
+                  <img
+                    src={portfolioReal}
+                    alt="Photo of Anuraj Deep"
+                    className="hero-portrait-img"
+                  />
+                </div>
+              </div>
             </div>
             <div className="hero-portrait-meta">
               <span style={{ color: 'var(--on-secondary-container)' }}>SDE-2 @ FLUKE</span>
-              <span style={{ color: 'var(--primary)' }}>ONLINE</span>
             </div>
           </div>
         </motion.div>
