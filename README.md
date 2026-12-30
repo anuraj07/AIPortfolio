@@ -2,7 +2,7 @@
 
 A modern, high-performance developer portfolio built with **React**, **TypeScript**, and **Vite**. This project showcases my skills, experience, and projects with a focus on clean design, smooth animations, and interactivity.
 
-🔗 **Live Demo:** [https://anuraj07.github.io/AIPortfolio/](https://anuraj07.github.io/AIPortfolio/)
+🔗 **Live Demo:** [https://anuraj07.github.io/portfolio/](https://anuraj07.github.io/portfolio/)
 
 ---
 
@@ -45,8 +45,8 @@ Follow these steps to run the project locally.
 
 1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/anuraj07/AIPortfolio.git
-    cd AIPortfolio
+    git clone https://github.com/anuraj07/portfolio.git
+    cd portfolio
     ```
 
 2.  **Install dependencies:**
@@ -81,7 +81,7 @@ npm run deploy
 ## 📂 Project Structure
 
 ```
-AIPortfolio/
+portfolio/
 ├── src/
 │   ├── assets/          # Images and static assets
 │   ├── components/      # Reusable UI components (Hero, Projects, Contact, etc.)
