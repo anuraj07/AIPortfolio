@@ -11,11 +11,11 @@ import {
 } from 'lucide-react';
 
 const capabilities = [
-  { label: 'UI/UX Design', icon: Palette },
   { label: 'Mobile App Development', icon: Smartphone },
   { label: 'IOT device integration', icon: Cpu },
   { label: 'Database Design', icon: Database },
   { label: 'API Integration', icon: Webhook },
+  { label: 'UI/UX Design', icon: Palette },
 ];
 
 const toolGroups = [
