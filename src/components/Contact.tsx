@@ -4,7 +4,6 @@ const socialLinks = [
   { name: 'Github', url: 'https://github.com/anuraj07' },
   { name: 'Email', url: 'mailto:deep.anuraj10@gmail.com' },
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/anurajdeep07/' },
-  { name: 'X', url: 'https://x.com/anuraj_deep' },
   { name: 'Youtube', url: 'https://www.youtube.com/@anurajdeep' },
   { name: 'Instagram', url: 'https://www.instagram.com/anu_raj07' },
   { name: 'Medium', url: 'https://medium.com/@anuraj_deep' },
