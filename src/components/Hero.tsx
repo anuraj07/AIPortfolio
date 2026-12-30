@@ -23,11 +23,18 @@ export const Hero = () => {
       labelColor: 'var(--on-secondary-container)',
     },
     {
-      value: '6+',
-      label: 'Core Technologies',
+      value: '4',
+      label: 'Companies & Internships',
       cardClass: 'neu-clay-amber',
       valueColor: 'var(--on-cyber-yellow)',
       labelColor: 'var(--on-cyber-yellow)',
+    },
+    {
+      value: '6+',
+      label: 'Core Technologies',
+      cardClass: 'neu-clay-white',
+      valueColor: 'var(--primary)',
+      labelColor: 'var(--on-surface-variant)',
     },
   ];
 
