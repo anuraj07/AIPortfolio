@@ -21,15 +21,15 @@ const capabilities = [
 const toolGroups = [
   {
     category: 'MOBILE APP DEVELOPMENT',
-    tools: ['Jetpack Compose', 'Flutter', 'Kotlin', 'Java', 'Dart'],
+    tools: ['Jetpack Compose', 'Kotlin', 'Flutter', 'Java', 'Dart'],
   },
   {
-    category: 'BACKEND',
-    tools: ['Spring Boot', 'MongoDB', 'PostgreSQL'],
+    category: 'BACKEND & DATA',
+    tools: ['Firebase (Auth, Firestore, Vertex AI)', 'Room', 'Spring Boot', 'MongoDB', 'PostgreSQL'],
   },
   {
-    category: 'DESIGN',
-    tools: ['Figma', 'Zeplin'],
+    category: 'WEB & DESIGN',
+    tools: ['React', 'TypeScript', 'Vite', 'Figma', 'Zeplin'],
   },
 ];
 

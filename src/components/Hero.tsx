@@ -1,40 +1,36 @@
 import { motion } from 'framer-motion';
 import { Download, Terminal, Zap } from 'lucide-react';
 import portfolioHighlight from '../assets/portfolio_highlight.jpg';
+import { formatYearsExperience } from '../utils/date';
 import './Hero.css';
 
-const stats = [
-  {
-    value: '4+',
-    label: 'Years of Experience',
-    cardClass: 'neu-clay-white',
-    valueColor: 'var(--primary)',
-    labelColor: 'var(--on-surface-variant)',
-  },
-  {
-    value: '10+',
-    label: 'Projects Completed',
-    cardClass: 'neu-clay-mint',
-    valueColor: 'var(--primary)',
-    labelColor: 'var(--on-secondary-container)',
-  },
-  {
-    value: '96%',
-    label: 'Positive Feedback',
-    cardClass: 'neu-clay-amber',
-    valueColor: 'var(--on-cyber-yellow)',
-    labelColor: 'var(--on-cyber-yellow)',
-  },
-  {
-    value: '4+',
-    label: 'Technologies Mastered',
-    cardClass: 'neu-clay-white',
-    valueColor: 'var(--primary)',
-    labelColor: 'var(--on-surface-variant)',
-  },
-];
+const EXPERIENCE_START = { year: 2021, month: 5 }; // May 2021
 
 export const Hero = () => {
+  const stats = [
+    {
+      value: formatYearsExperience(EXPERIENCE_START),
+      label: 'Years of Experience',
+      cardClass: 'neu-clay-white',
+      valueColor: 'var(--primary)',
+      labelColor: 'var(--on-surface-variant)',
+    },
+    {
+      value: '10+',
+      label: 'Projects Built',
+      cardClass: 'neu-clay-mint',
+      valueColor: 'var(--primary)',
+      labelColor: 'var(--on-secondary-container)',
+    },
+    {
+      value: '6+',
+      label: 'Core Technologies',
+      cardClass: 'neu-clay-amber',
+      valueColor: 'var(--on-cyber-yellow)',
+      labelColor: 'var(--on-cyber-yellow)',
+    },
+  ];
+
   return (
     <section id="hero" className="page-container section-pad">
       <div className="hero-grid">
@@ -46,7 +42,7 @@ export const Hero = () => {
         >
           <div className="hero-badge neu-clay-mint-inset">
             <Terminal size={14} aria-hidden="true" />
-            <span>BENGALURU // KOTLIN · ANDROID SDK</span>
+            <span>BENGALURU // KOTLIN · COMPOSE · ANDROID</span>
           </div>
 
           <h1 className="hero-title">
@@ -54,9 +50,9 @@ export const Hero = () => {
           </h1>
 
           <p className="hero-bio">
-            I create high-quality applications with a focus on Kotlin, Android SDK, and
-            scalable architectures. Committed to exceeding expectations and providing
-            seamless user experiences.
+            I build high-quality applications with a focus on Kotlin, Jetpack Compose,
+            Android SDK, and scalable architectures. Committed to delivering reliable
+            products and seamless user experiences.
           </p>
 
           <div className="hero-actions">
@@ -67,6 +63,8 @@ export const Hero = () => {
 
             <a
               href="https://drive.google.com/uc?export=download&id=1RtaKiWLIbBxZxiSVw56YSV8s3pyi0Htk"
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-neu-secondary"
             >
               <Download size={16} style={{ color: 'var(--primary)' }} aria-hidden="true" />
