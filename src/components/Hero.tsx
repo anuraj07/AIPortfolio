@@ -6,14 +6,14 @@ import './Hero.css';
 
 const imageReveal = {
     hidden: { scale: 0.95, opacity: 0 },
-    visible: { scale: 1, opacity: 1, transition: { duration: 1, ease: [0.16, 1, 0.3, 1] as any, delay: 0.2 } }
+    visible: { scale: 1, opacity: 1, transition: { duration: 1, ease: [0.16, 1, 0.3, 1] as const, delay: 0.2 } }
 };
 
 const stats = [
-    { value: "4+", label: "Years of\nExperience" },
-    { value: "10+", label: "Projects\nCompleted" },
-    { value: "96%", label: "Positive\nFeedback" }, // Placeholder based on ref
-    { value: "4+", label: "Technologies\nMastered" }
+    { value: "5+", label: "Years of\nExperience" },
+    { value: "40", label: "Public\nRepositories" },
+    { value: "10+", label: "Projects\nBuilt" },
+    { value: "6+", label: "Core\nTechnologies" }
 ];
 
 export const Hero = () => {
@@ -32,8 +32,8 @@ export const Hero = () => {
 
                     <RevealText delay={0.2}>
                         <p className="text-body" style={{ maxWidth: '90%', marginBottom: '2.5rem' }}>
-                            I create high-quality applications with a focus on Kotlin, Android SDK, and scalable architectures.
-                            Committed to exceeding expectations and providing seamless user experiences.
+                            I build high-quality applications with a focus on Kotlin, Jetpack Compose, Android SDK, and scalable architectures.
+                            Committed to delivering reliable products and seamless user experiences.
                         </p>
                     </RevealText>
 
@@ -44,7 +44,12 @@ export const Hero = () => {
                             </a>
                         </RevealText>
                         <RevealText delay={0.6}>
-                            <a href="https://drive.google.com/uc?export=download&id=1RtaKiWLIbBxZxiSVw56YSV8s3pyi0Htk" style={{ fontSize: '1rem', color: 'var(--text-main)', fontWeight: 500, textDecoration: 'underline', textUnderlineOffset: '4px' }}>
+                            <a
+                                href="https://drive.google.com/uc?export=download&id=1RtaKiWLIbBxZxiSVw56YSV8s3pyi0Htk"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{ fontSize: '1rem', color: 'var(--text-main)', fontWeight: 500, textDecoration: 'underline', textUnderlineOffset: '4px' }}
+                            >
                                 Download Resume
                             </a>
                         </RevealText>
